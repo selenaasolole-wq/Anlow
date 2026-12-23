@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,60 +7,94 @@
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            margin-top: 150px;
+            margin-top: 100px;
             background: #f0f4f8;
         }
         .langkah { display: none; }
         .langkah.active { display: block; }
+
+        /* === TOMBOL UTAMA === */
         button {
-            padding: 12px 30px;
-            font-size: 16px;
+            padding: 16px 40px;
+            font-size: 18px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
+            display: inline-block;
         }
         .btn-biru { background: #2563eb; color: white; }
         .btn-hijau { background: #16a34a; color: white; }
 
-        /* === TAUTAN TELEGRAM DI POJOK KANAN ATAS === */
+        /* === TOMBOL TELEGRAM (AGAK BESAR) === */
         .telegram-link {
             position: fixed;
             top: 15px;
             right: 20px;
             background: #229ED9;
             color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
+            padding: 12px 24px;
+            border-radius: 25px;
             text-decoration: none;
             font-weight: bold;
-            display: none; /* ❗ AWALNYA TIDAK TERLIHAT */
+            font-size: 17px;
         }
-        .telegram-link.tampil {
-            display: block; /* ✅ BARU MUNCUL SAAT DIPANGGIL */
+
+        /* === FOTO PRATINJAU (AGAK BESAR, SELALU DI BAWAH) === */
+        .foto-preview {
+            margin-top: 35px;
+            max-width: 450px;
+            border-radius: 12px;
+            display: block;  /* 🔑 INI KUNCINYA! */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* === RUANG IKLAN === */
+        .iklan-box {
+            background: #fff;
+            border: 2px dashed #ccc;
+            padding: 25px;
+            margin: 35px auto;
+            max-width: 420px;
+            border-radius: 10px;
+        }
+        .iklan-label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 12px;
         }
     </style>
 </head>
 <body>
 
-    <!-- 📌 TAUTAN TELEGRAM (AWALNYA TIDAK TERLIHAT) -->
-    <a id="telegramBtn" href="https://t.me/+ul7yZJ_pRVNlMGJl" class="telegram-link">📱 Telegram</a>
+    <!-- 📱 TOMBOL TELEGRAM DI POJOK KANAN ATAS -->
+    <a href="https://t.me/+ul7yZJ_pRVNlMGJl" class="telegram-link">📱 Telegram</a>
 
-    <!-- Langkah 1: Halaman Pertama -->
+    <!-- 🟢 LANGKAH 1 -->
     <div id="langkah1" class="langkah active">
         <h2>🔄 Sedang Memproses...</h2>
         <p>Tekan tombol di bawah untuk melanjutkan</p>
         <br>
         <button class="btn-biru" onclick="lanjutKeLangkah2()">Lanjutkan →</button>
+
+        <!-- 🖼️ FOTO AGAK BESAR DI BAWAH TOMBOL -->
+        <img src="" alt="Preview" class="foto-preview">
     </div>
 
-    <!-- Langkah 2: Hitung Mundur -->
+    <!-- 🟡 LANGKAH 2 -->
     <div id="langkah2" class="langkah">
         <h2>⏳ Harap tunggu sebentar...</h2>
         <p id="timer">5 detik</p>
         <br>
-        <a id="tombolTujuan" href="https://videos.aceming.pro/d/h97sppw6jnx" style="display:none; text-decoration:none;">
-            <button class="btn-hijau" onclick="tampilkanTelegram()">✅ Buka Tautan</button>
+        <a id="tombolTujuan" href="https://cdn3.vidlyx.cc/e/h97sppw6jnx" style="display:none; text-decoration:none;">
+            <button class="btn-hijau">✅ Buka Tautan</button>
         </a>
+
+        <!-- 📢 RUANG IKLAN DI BAWAH TOMBOL -->
+        <div class="iklan-box">
+            <div class="iklan-label">IKLAN</div>
+            <p>Tempat iklan kamu di sini</p>
+        </div>
     </div>
 
     <script>
@@ -82,11 +115,6 @@
                     tombol.style.display = 'inline-block';
                 }
             }, 1000);
-        }
-
-        // ✅ FUNGSI UNTUK MENAMPILKAN TOMBOL TELEGRAM
-        function tampilkanTelegram() {
-            document.getElementById('telegramBtn').classList.add('tampil');
         }
     </script>
 </body>
