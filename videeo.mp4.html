@@ -68,6 +68,86 @@
 <body>
 
     <!-- 📱 TOMBOL TELEGRAM DI POJOK KANAN ATAS -->
+    <a href="https://t.me/nama_saluran_kamu" class="telegram-link">📱 Telegram</a>
+
+    <!-- 🟢 LANGKAH 1 -->
+    <div id="langkah1" class="langkah active">
+        <h2>🔄 Sedang Memproses...</h2>
+        <p>Tekan tombol di bawah untuk melanjutkan</p>
+        <br>
+        <button class="btn-biru" onclick="lanjutKeLangkah2()">Lanjutkan →</button>
+
+        <!-- 🖼️ FOTO AGAK BESAR DI BAWAH TOMBOL -->
+        <img src="<!DOCTYPE html>
+<html>
+<head>
+    <title>Sedang Memproses...</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background: #f0f4f8;
+        }
+        .langkah { display: none; }
+        .langkah.active { display: block; }
+
+        /* === TOMBOL UTAMA === */
+        button {
+            padding: 16px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-biru { background: #2563eb; color: white; }
+        .btn-hijau { background: #16a34a; color: white; }
+
+        /* === TOMBOL TELEGRAM (AGAK BESAR) === */
+        .telegram-link {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            background: #229ED9;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        /* === FOTO PRATINJAU (AGAK BESAR, SELALU DI BAWAH) === */
+        .foto-preview {
+            margin-top: 35px;
+            max-width: 450px;
+            border-radius: 12px;
+            display: block;  /* 🔑 INI KUNCINYA! */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* === RUANG IKLAN === */
+        .iklan-box {
+            background: #fff;
+            border: 2px dashed #ccc;
+            padding: 25px;
+            margin: 35px auto;
+            max-width: 420px;
+            border-radius: 10px;
+        }
+        .iklan-label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📱 TOMBOL TELEGRAM DI POJOK KANAN ATAS -->
     <a href="https://t.me/+ul7yZJ_pRVNlMGJl" class="telegram-link">📱 Telegram</a>
 
     <!-- 🟢 LANGKAH 1 -->
@@ -78,7 +158,7 @@
         <button class="btn-biru" onclick="lanjutKeLangkah2()">Lanjutkan →</button>
 
         <!-- 🖼️ FOTO AGAK BESAR DI BAWAH TOMBOL -->
-        <img src="" alt="Preview" class="foto-preview">
+        <img src="https://www.image2url.com/r2/default/images/1798048674666-67b049c7-032e-4664-be51-16ac7c9f851f.jpg" alt="Preview" class="foto-preview">
     </div>
 
     <!-- 🟡 LANGKAH 2 -->
@@ -87,6 +167,47 @@
         <p id="timer">5 detik</p>
         <br>
         <a id="tombolTujuan" href="https://cdn3.vidlyx.cc/e/h97sppw6jnx" style="display:none; text-decoration:none;">
+            <button class="btn-hijau">✅ Buka Tautan</button>
+        </a>
+
+        <!-- 📢 RUANG IKLAN DI BAWAH TOMBOL -->
+        <div class="iklan-box">
+            <div class="iklan-label">IKLAN</div>
+            <p>Tempat iklan kamu di sini</p>
+        </div>
+    </div>
+
+    <script>
+        function lanjutKeLangkah2() {
+            document.getElementById('langkah1').classList.remove('active');
+            document.getElementById('langkah2').classList.add('active');
+            
+            let detik = 5;
+            const tampil = document.getElementById('timer');
+            const tombol = document.getElementById('tombolTujuan');
+            
+            const hitungMundur = setInterval(function() {
+                detik--;
+                tampil.textContent = detik + ' detik';
+                if(detik <= 0) {
+                    clearInterval(hitungMundur);
+                    tampil.style.display = 'none';
+                    tombol.style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+" alt="Preview" class="foto-preview">
+    </div>
+
+    <!-- 🟡 LANGKAH 2 -->
+    <div id="langkah2" class="langkah">
+        <h2>⏳ Harap tunggu sebentar...</h2>
+        <p id="timer">5 detik</p>
+        <br>
+        <a id="tombolTujuan" href="https://link-tujuan-kamu.com" style="display:none; text-decoration:none;">
             <button class="btn-hijau">✅ Buka Tautan</button>
         </a>
 
