@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sedang Memproses...</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 150px;
+            background: #f0f4f8;
+        }
+        .langkah { display: none; }
+        .langkah.active { display: block; }
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-biru { background: #2563eb; color: white; }
+        .btn-hijau { background: #16a34a; color: white; }
+
+        /* === TAUTAN TELEGRAM DI POJOK KANAN ATAS === */
+        .telegram-link {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            background: #229ED9;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            display: none; /* ❗ AWALNYA TIDAK TERLIHAT */
+        }
+        .telegram-link.tampil {
+            display: block; /* ✅ BARU MUNCUL SAAT DIPANGGIL */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 TAUTAN TELEGRAM (AWALNYA TIDAK TERLIHAT) -->
+    <a id="telegramBtn" href="https://t.me/+ul7yZJ_pRVNlMGJl" class="telegram-link">📱 Telegram</a>
+
+    <!-- Langkah 1: Halaman Pertama -->
+    <div id="langkah1" class="langkah active">
+        <h2>🔄 Sedang Memproses...</h2>
+        <p>Tekan tombol di bawah untuk melanjutkan</p>
+        <br>
+        <button class="btn-biru" onclick="lanjutKeLangkah2()">Lanjutkan →</button>
+    </div>
+
+    <!-- Langkah 2: Hitung Mundur -->
+    <div id="langkah2" class="langkah">
+        <h2>⏳ Harap tunggu sebentar...</h2>
+        <p id="timer">5 detik</p>
+        <br>
+        <a id="tombolTujuan" href="https://videos.aceming.pro/d/h97sppw6jnx" style="display:none; text-decoration:none;">
+            <button class="btn-hijau" onclick="tampilkanTelegram()">✅ Buka Tautan</button>
+        </a>
+    </div>
+
+    <script>
+        function lanjutKeLangkah2() {
+            document.getElementById('langkah1').classList.remove('active');
+            document.getElementById('langkah2').classList.add('active');
+            
+            let detik = 5;
+            const tampil = document.getElementById('timer');
+            const tombol = document.getElementById('tombolTujuan');
+            
+            const hitungMundur = setInterval(function() {
+                detik--;
+                tampil.textContent = detik + ' detik';
+                if(detik <= 0) {
+                    clearInterval(hitungMundur);
+                    tampil.style.display = 'none';
+                    tombol.style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+
+        // ✅ FUNGSI UNTUK MENAMPILKAN TOMBOL TELEGRAM
+        function tampilkanTelegram() {
+            document.getElementById('telegramBtn').classList.add('tampil');
+        }
+    </script>
+</body>
+</html>
