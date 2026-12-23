@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Halaman Perantara</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+    <h2>Harap tunggu...</h2>
+    <p id="timer">5</p>
+    <br>
+    <a id="link" href="https://my3cloud.com/f/20cpy85tfv" style="display:none;">
+        <button style="padding:15px 30px; font-size:18px;">Lanjutkan →</button>
+    </a>
+
+    <script>
+        var hitung = 5;
+        var tampil = document.getElementById("timer");
+        var tombol = document.getElementById("link");
+        
+        var mundur = setInterval(function() {
+            hitung--;
+            tampil.innerText = hitung;
+            if(hitung <= 0) {
+                clearInterval(mundur);
+                tombol.style.display = "block";
+                tampil.style.display = "none";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
