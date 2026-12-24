@@ -30,8 +30,10 @@
             justify-content: center;
             margin: 0 auto;
         }
-        .logo span {
-            color: #aaa;
+        .logo img {
+            width:100%;
+            height:100%;
+            object-fit:cover;
         }
         .container {
             max-width: 1100px;
@@ -49,20 +51,23 @@
         }
         .thumbnail-box {
             width: 100%;
-            height: 240px;
+            padding-top: 125%; /* ← RASIO 4:5 (5 ÷ 4 × 100 = 125%) */
+            position: relative;
             background-color: #222;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        .thumbnail-box span {
-            color: #777;
+        .thumbnail-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
         }
         .title-box {
-            padding: 14px;
+            padding: 18px;
         }
         .title-box h4 {
-            font-size: 17px;
+            font-size: 26px;
             color: #ffffff;
         }
         .video-section {
@@ -113,7 +118,7 @@
 <body>
     <div class="logo-container">
        <div class="logo">
-    <img src="https://www.image2url.com/r2/default/images/1798093616361-238eb9b8-7f92-41e4-9713-670b0d60084b.jpg" style="width:100%;height:100%;object-fit:cover;">
+    <img src="https://www.image2url.com/r2/default/images/1798093616361-238eb9b8-7f92-41e4-9713-670b0d60084b.jpg">
 </div>
 
     </div>
@@ -122,43 +127,63 @@
         <!-- HALAMAN 1 -->
         <div class="halaman terbuka" id="h1">
             <div class="grid-item" onclick="putarVideo('https://files.catbox.moe/3h7fpi.mp4', 1)">
-                <div class="thumbnail-box"><span>https://files.catbox.moe/b0g6uy.jpg</span></div>
+                <div class="thumbnail-box">
+                    <img src="https://files.catbox.moe/b0g6uy.jpg">
+                </div>
                 <div class="title-box"><h4>POLOZ MULUZ CANTIK</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-2.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 2</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-2.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 2</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-3.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 3</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-3.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 3</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-4.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 4</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-4.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 4</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-5.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 5</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-5.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 5</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-6.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 6</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-6.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 6</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-7.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 7</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-7.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 7</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-8.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 8</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-8.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 8</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-9.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 9</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-9.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 9</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-10.mp4', 1)">
-                <div class="thumbnail-box"><span>THUMBNAIL 10</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-10.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 10</h4></div>
             </div>
         </div>
@@ -166,43 +191,63 @@
         <!-- HALAMAN 2 -->
         <div class="halaman" id="h2">
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-11.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 11</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-11.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 11</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-12.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 12</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-12.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 12</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-13.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 13</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-13.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 13</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-14.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 14</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-14.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 14</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-15.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 15</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-15.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 15</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-16.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 16</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-16.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 16</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-17.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 17</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-17.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 17</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-18.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 18</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-18.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 18</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-19.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 19</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-19.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 19</h4></div>
             </div>
             <div class="grid-item" onclick="putarVideo('LINK-VIDEO-20.mp4', 2)">
-                <div class="thumbnail-box"><span>THUMBNAIL 20</span></div>
+                <div class="thumbnail-box">
+                    <img src="LINK-FOTO-THUMBNAIL-20.jpg">
+                </div>
                 <div class="title-box"><h4>Judul Video 20</h4></div>
             </div>
         </div>
