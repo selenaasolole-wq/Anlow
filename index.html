@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Halaman Video</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: white;
+        }
+        .logo-container {
+            width: 100%;
+            text-align: center;
+            padding: 20px 15px;
+        }
+        .logo {
+            width: 95%;
+            max-width: 1100px;
+            height: 120px;
+            background-color: #111;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .logo span {
+            color: #aaa;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .grid-item {
+            width: 100%;
+            background-color: #111;
+            border: 2px solid #ff69b4;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .thumbnail-box {
+            width: 100%;
+            height: 240px;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .thumbnail-box span {
+            color: #777;
+        }
+        .title-box {
+            padding: 14px;
+        }
+        .title-box h4 {
+            font-size: 17px;
+            color: #ffffff;
+        }
+        .video-section {
+            display: none;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff69b4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        video {
+            width: 100%;
+            border-radius: 12px;
+        }
+        .paginasi {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .paginasi a {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 0 6px;
+            background: #ff69b4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .paginasi a.aktif {
+            background: #ff1493;
+        }
+        .halaman {
+            display: none;
+        }
+        .halaman.terbuka {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+       <div class="logo">
+    <img src="https://www.image2url.com/r2/default/images/1798093616361-238eb9b8-7f92-41e4-9713-670b0d60084b.jpg" style="width:100%;height:100%;object-fit:cover;">
+</div>
+
+    </div>
+
+    <div class="container">
+        <!-- HALAMAN 1 -->
+        <div class="halaman terbuka" id="h1">
+            <div class="grid-item" onclick="putarVideo('https://files.catbox.moe/3h7fpi.mp4', 1)">
+                <div class="thumbnail-box"><span>https://www.image2url.com/r2/default/images/1798094806040-8122f587-c25c-4af4-8bd0-f32588f78d2a.jpg</span></div>
+                <div class="title-box"><h4>POLOZ MULUZ CANTIK</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-2.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 2</span></div>
+                <div class="title-box"><h4>Judul Video 2</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-3.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 3</span></div>
+                <div class="title-box"><h4>Judul Video 3</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-4.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 4</span></div>
+                <div class="title-box"><h4>Judul Video 4</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-5.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 5</span></div>
+                <div class="title-box"><h4>Judul Video 5</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-6.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 6</span></div>
+                <div class="title-box"><h4>Judul Video 6</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-7.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 7</span></div>
+                <div class="title-box"><h4>Judul Video 7</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-8.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 8</span></div>
+                <div class="title-box"><h4>Judul Video 8</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-9.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 9</span></div>
+                <div class="title-box"><h4>Judul Video 9</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-10.mp4', 1)">
+                <div class="thumbnail-box"><span>THUMBNAIL 10</span></div>
+                <div class="title-box"><h4>Judul Video 10</h4></div>
+            </div>
+        </div>
+
+        <!-- HALAMAN 2 -->
+        <div class="halaman" id="h2">
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-11.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 11</span></div>
+                <div class="title-box"><h4>Judul Video 11</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-12.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 12</span></div>
+                <div class="title-box"><h4>Judul Video 12</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-13.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 13</span></div>
+                <div class="title-box"><h4>Judul Video 13</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-14.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 14</span></div>
+                <div class="title-box"><h4>Judul Video 14</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-15.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 15</span></div>
+                <div class="title-box"><h4>Judul Video 15</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-16.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 16</span></div>
+                <div class="title-box"><h4>Judul Video 16</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-17.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 17</span></div>
+                <div class="title-box"><h4>Judul Video 17</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-18.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 18</span></div>
+                <div class="title-box"><h4>Judul Video 18</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-19.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 19</span></div>
+                <div class="title-box"><h4>Judul Video 19</h4></div>
+            </div>
+            <div class="grid-item" onclick="putarVideo('LINK-VIDEO-20.mp4', 2)">
+                <div class="thumbnail-box"><span>THUMBNAIL 20</span></div>
+                <div class="title-box"><h4>Judul Video 20</h4></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGINASI -->
+    <div class="paginasi">
+        <a onclick="bukaHalaman(1)" id="btn1" class="aktif">1</a>
+        <a onclick="bukaHalaman(2)" id="btn2">2</a>
+    </div>
+
+    <!-- PEMUTAR VIDEO -->
+    <div class="video-section" id="bagianVideo">
+        <div class="back-btn" onclick="kembali()">← Kembali</div>
+        <video id="pemutar" controls>
+            <source id="sumberVideo" src="" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        let halamanSaatIni = 1;
+
+        function bukaHalaman(nomor) {
+            halamanSaatIni = nomor;
+            document.querySelectorAll('.halaman').forEach(h => h.classList.remove('terbuka'));
+            if(nomor === 1) document.getElementById('h1').classList.add('terbuka');
+            if(nomor === 2) document.getElementById('h2').classList.add('terbuka');
+
+            document.querySelectorAll('.paginasi a').forEach(b => b.classList.remove('aktif'));
+            if(nomor === 1) document.getElementById('btn1').classList.add('aktif');
+            if(nomor === 2) document.getElementById('btn2').classList.add('aktif');
+
+            document.querySelector('.paginasi').style.display = 'block';
+        }
+
+        function putarVideo(link, halaman) {
+            halamanSaatIni = halaman;
+            document.querySelectorAll('.halaman').forEach(h => h.classList.remove('terbuka'));
+            document.querySelector('.paginasi').style.display = 'none';
+            document.getElementById('bagianVideo').style.display = 'block';
+            document.getElementById('sumberVideo').src = link;
+            document.getElementById('pemutar').load();
+        }
+
+        function kembali() {
+            document.getElementById('bagianVideo').style.display = 'none';
+            bukaHalaman(halamanSaatIni);
+            document.getElementById('pemutar').pause();
+        }
+    </script>
+</body>
+</html>
