@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #111;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* === TOMBOL ATAS === */
+        .top-bar {
+            position: fixed;
+            top: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+        .telegram-btn, .download-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+        }
+        .telegram-btn {
+            background: linear-gradient(135deg, #229ED9, #0088cc);
+            color: white;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+        }
+
+        /* === KONTAINER VIDEO === */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        /* === IKLAN DI DALAM VIDEO === */
+        .ad-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 10;
+            display: none;
+            max-width: 90%;
+        }
+        .ad-overlay.show {
+            display: block;
+        }
+        .ad-close {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .ad-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📱 TOMBOL ATAS -->
+    <div class="top-bar">
+        <a href="https://t.me/+ul7yZJ_pRVNlMGJl" class="telegram-btn">📱 Grup Telegram Gratis</a>
+        <a href="https://t.me/+ul7yZJ_pRVNlMGJl" class="download-btn">⬇️ Download Video</a>
+    </div>
+
+    <!-- 🎬 PEMUTAR VIDEO + IKLAN -->
+    <div class="video-container">
+        <video id="videoPlayer" controls>
+            <source src="https://files.catbox.moe/3txctn.mp4" type="video/mp4">
+            Browser kamu tidak mendukung pemutar video.
+        </video>
+
+        <!-- 📢 IKLAN YANG MUNCUL SAAT VIDEO DIPUTAR -->
+        <div id="adOverlay" class="ad-overlay">
+            <div class="ad-label">IKLAN</div>
+            <!-- Tempel kode iklan dari Adsterra/HilltopAds di bawah ini -->
+            <p>Tempat iklan kamu muncul di sini</p>
+            <button class="ad-close" onclick="tutupIklan()">Tutup Iklan & Tonton Video</button>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('videoPlayer');
+        const adOverlay = document.getElementById('adOverlay');
+
+        // Saat video mulai diputar → tampilkan iklan
+        video.addEventListener('play', function() {
+            setTimeout(function() {
+                if (!adOverlay.classList.contains('hidden')) {
+                    video.pause(); // Jeda video saat iklan muncul
+                    adOverlay.classList.add('show');
+                }
+            }, 2000); // Iklan muncul 2 detik setelah video mulai
+        });
+
+        // Tutup iklan & lanjutkan video
+        function tutupIklan() {
+            adOverlay.classList.remove('show');
+            adOverlay.classList.add('hidden');
+            video.play();
+        }
+    </script>
+</body>
+</html>
